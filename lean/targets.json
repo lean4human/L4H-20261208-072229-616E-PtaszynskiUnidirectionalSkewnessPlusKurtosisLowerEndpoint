@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-072229-616E-PtaszynskiUnidirectionalSkewnessPlusKurtosisLowerEndpoint",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider a unidirectional Markov cycle on $n\\ge 2$ states. Let $k_i>0$ be the rate from state $i$ to its successor modulo $n$, and set $R_j(k)=\\sum_{i=0}^{n-1}(k_i^{-1})^j$. The winding-current skewness $S$ and kurtosis $K$ are the third-to-first and fourth-to-second scaled current-cumulant ratios. The appendix gives the formulas\n$$\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3},\n\\qquad\nK(k)=\\frac{15R_2(k)^2}{R_1(k)^4}-\\frac{20R_3(k)}{R_1(k)^3}\n     +\\frac{6R_4(k)}{R_1(k)^2R_2(k)}.\n$$\n\nIs $-8/27$ the sharp lower endpoint in the following sense? For every finite $n\\ge 2$ and every such rate vector $k$, one has $S(k)+K(k)>-8/27$. For every $\\varepsilon>0$ there is some $n\\ge 2$ and some such $k$ with $S(k)+K(k)<-8/27+\\varepsilon$. Thus the endpoint is the infimum over all sizes and is never attained by a finite positive cycle.\n\nPtaszyński obtained the candidate endpoint in Eq. (79) using the numerically conjectured extremal pattern of one rate $ab$ and $n-1$ rates $b$. The calculation takes $a=A/n$, $A=1/2$, and $n\\to\\infty$. The inequality above ranges over arbitrary positive rates.",
+          "title": "Ptaszyński’s sharp lower endpoint for skewness plus kurtosis in a unidirectional Markov cycle",
+          "value": "The sum constrains two current-cumulant ratios evaluated on a common rate vector. A winding-current sum at or below the endpoint rules out every finite positive unidirectional cycle in this model. Sharpness determines the optimal threshold when the cycle size is unknown."
+        },
+        "zh": {
+          "statement": "考虑有 $n\\ge 2$ 个状态的单向 Markov 循环。设 $k_i>0$ 是从状态 $i$ 跳到其后继状态（下标按模 $n$ 计）的速率，记 $R_j(k)=\\sum_{i=0}^{n-1}(k_i^{-1})^j$。绕行电流的偏度 $S$ 是第三阶与第一阶标度电流累积量之比，峰度 $K$ 是第四阶与第二阶之比。由附录公式得到\n$$\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3},\n\\qquad\nK(k)=\\frac{15R_2(k)^2}{R_1(k)^4}-\\frac{20R_3(k)}{R_1(k)^3}\n     +\\frac{6R_4(k)}{R_1(k)^2R_2(k)}.\n$$\n\n$-8/27$ 是否为如下意义下的尖锐下端点？对每个有限的 $n\\ge 2$ 和任意这样的速率向量 $k$，都有 $S(k)+K(k)>-8/27$。对任意 $\\varepsilon>0$，都存在某个 $n\\ge 2$ 及这样的 $k$，使得 $S(k)+K(k)<-8/27+\\varepsilon$。因此该端点是遍历所有状态数所得值的下确界，任何有限正速率循环都无法取到它。\n\nPtaszyński 根据数值优化提出极值构型的猜想，其中一条速率为 $ab$，其余 $n-1$ 条均为 $b$。式 (79) 的候选端点来自在这族速率中取 $a=A/n$、$A=1/2$ 并令 $n\\to\\infty$ 的计算。上述不等式涵盖任意正速率。",
+          "title": "Ptaszyński 单向 Markov 循环绕行电流偏度与峰度之和的尖锐下端点",
+          "value": "这个和式同时约束同一速率向量的两个电流累积量之比。若绕行电流的偏度与峰度之和不高于该端点，即可排除模型中的所有有限正速率单向循环。尖锐性给出了状态数未知时的最优阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Krzysztof Ptaszyński"
+        ],
+        "locator": "arXiv:2204.08421v4, Eqs. (3)–(4), p. 1, and §III A item 4, Eq. (24), p. 3. §III E, Eq. (75), p. 7, and §III E 1, Eq. (79) first line, p. 8, with Fig. 7, p. 9. Appendix, pp. 15–16, Eqs. (A.1)–(A.14) and the numerical conjecture after (A.10).",
+        "path": "README.md",
+        "prior_credit": "Krzysztof Ptaszyński proposed the extremal rate pattern numerically and computed the limiting endpoint in Eq. (79) within that family. The TrureTuring proof by loning (PR #25702, freeze commit d927b09933e1f2467e7467c9d2a52519e5cd3025) proves strictness for every finite positive rate vector with at least two entries and a greatest lower bound over all sizes. Its approaching family has exceptional relative rate 1/(2(n−1)), so n times that rate tends to 1/2.",
+        "revision": "0a7bedd4479cf7fe972eec489279f0c5008dc0f7",
+        "sha256": "eef9e77616d3c9a8fd56f64d53a6e5b9515459c18b8a5287679c4f8d405e79cf"
+      },
+      "state": "preparing",
+      "target_digest": "446cac24e80ea661fde61882dfc4ce20d6acd35883e5afe80fd4864cf592cccb"
+    }
+  }
 }
