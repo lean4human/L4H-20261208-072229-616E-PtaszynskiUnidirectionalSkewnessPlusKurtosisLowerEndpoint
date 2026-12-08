@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider a unidirectional Markov cycle on $n\\ge 2$ states. Let $k_i>0$ be the rate from state $i$ to its successor modulo $n$",
+      "id": "cycle-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : Fin n → ℝ, (∀ i, 0 < k i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$R_j(k)=\\sum_{i=0}^{n-1}(k_i^{-1})^j$",
+      "id": "inverse-rate-sums",
+      "lean_fragment": "∑ i, ((k i)⁻¹) ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3}",
+      "id": "skewness",
+      "lean_fragment": "3 * (R 2) ^ 2 / (R 1) ^ 4 - 2 * R 3 / (R 1) ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "K(k)=\\frac{15R_2(k)^2}{R_1(k)^4}-\\frac{20R_3(k)}{R_1(k)^3}\n     +\\frac{6R_4(k)}{R_1(k)^2R_2(k)}",
+      "id": "kurtosis",
+      "lean_fragment": "15 * (R 2) ^ 2 / (R 1) ^ 4 - 20 * R 3 / (R 1) ^ 3\n    + 6 * R 4 / ((R 1) ^ 2 * R 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite $n\\ge 2$ and every such rate vector $k$, one has $S(k)+K(k)>-8/27$.",
+      "id": "strict-lower-bound",
+      "lean_fragment": "skewnessPlusKurtosisLowerEndpoint < windingCurrentSkewness k + windingCurrentKurtosis k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\varepsilon>0$ there is some $n\\ge 2$ and some such $k$ with $S(k)+K(k)<-8/27+\\varepsilon$.",
+      "id": "greatest-lower-bound",
+      "lean_fragment": "IsGLB {s : ℝ | ∃ n : ℕ, 2 ≤ n ∧ ∃ k : Fin n → ℝ,\n    (∀ i, 0 < k i) ∧ s = windingCurrentSkewness k + windingCurrentKurtosis k}\n    skewnessPlusKurtosisLowerEndpoint",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0a7bedd4479cf7fe972eec489279f0c5008dc0f7",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for a universal strict inequality and for the optimal lower endpoint across all sizes and positive rate vectors.",
+      "credit": "Krzysztof Ptaszyński (2022) obtained −8/27 from the large-size one-exception family in Eq. (79). TrureTuring PR #25702, with the proof frozen by loning, establishes the strict bound and the greatest lower bound.",
+      "motivation": "The sum constrains two winding-current cumulant ratios observed on a common set of rates. A value at or below the sharp endpoint excludes all finite positive-rate unidirectional cycles.",
+      "statement": "Consider a unidirectional Markov cycle on $n\\ge 2$ states. Let $k_i>0$ be the rate from state $i$ to its successor modulo $n$, and set $R_j(k)=\\sum_{i=0}^{n-1}(k_i^{-1})^j$. The winding-current skewness $S$ and kurtosis $K$ are the third-to-first and fourth-to-second scaled current-cumulant ratios. The appendix gives the formulas\n$$\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3},\n\\qquad\nK(k)=\\frac{15R_2(k)^2}{R_1(k)^4}-\\frac{20R_3(k)}{R_1(k)^3}\n     +\\frac{6R_4(k)}{R_1(k)^2R_2(k)}.\n$$\n\nIs $-8/27$ the sharp lower endpoint in the following sense? For every finite $n\\ge 2$ and every such rate vector $k$, one has $S(k)+K(k)>-8/27$. For every $\\varepsilon>0$ there is some $n\\ge 2$ and some such $k$ with $S(k)+K(k)<-8/27+\\varepsilon$. Thus the endpoint is the infimum over all sizes and is never attained by a finite positive cycle.\n\nPtaszyński obtained the candidate endpoint in Eq. (79) using the numerically conjectured extremal pattern of one rate $ab$ and $n-1$ rates $b$. The calculation takes $a=A/n$, $A=1/2$, and $n\\to\\infty$. The inequality above ranges over arbitrary positive rates.",
+      "title": "Ptaszyński’s sharp lower endpoint for skewness plus kurtosis in a unidirectional Markov cycle"
+    },
+    "zh": {
+      "contribution": "题面要求对每个合格循环给出严格下界，并确定遍历全部有限状态数和正速率向量所得的下确界。",
+      "credit": "Krzysztof Ptaszyński 于 2022 年在式（79）中从一条例外速率的大规模极限得到 −8/27。TrureTuring PR #25702 由 loning 冻结的证明建立了严格下界和下确界。",
+      "motivation": "偏度与峰度之和约束同一速率向量上的两个绕行电流累积量之比。观测值若不高于尖锐端点，即可排除所有正速率有限单向循环。",
+      "statement": "考虑有 $n\\ge 2$ 个状态的单向 Markov 循环。设 $k_i>0$ 是从状态 $i$ 跳到其后继状态（下标按模 $n$ 计）的速率，记 $R_j(k)=\\sum_{i=0}^{n-1}(k_i^{-1})^j$。绕行电流的偏度 $S$ 是第三阶与第一阶标度电流累积量之比，峰度 $K$ 是第四阶与第二阶之比。由附录公式得到\n$$\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3},\n\\qquad\nK(k)=\\frac{15R_2(k)^2}{R_1(k)^4}-\\frac{20R_3(k)}{R_1(k)^3}\n     +\\frac{6R_4(k)}{R_1(k)^2R_2(k)}.\n$$\n\n$-8/27$ 是否为如下意义下的尖锐下端点？对每个有限的 $n\\ge 2$ 和任意这样的速率向量 $k$，都有 $S(k)+K(k)>-8/27$。对任意 $\\varepsilon>0$，都存在某个 $n\\ge 2$ 及这样的 $k$，使得 $S(k)+K(k)<-8/27+\\varepsilon$。因此该端点是遍历所有状态数所得值的下确界，任何有限正速率循环都无法取到它。\n\nPtaszyński 根据数值优化提出极值构型的猜想，其中一条速率为 $ab$，其余 $n-1$ 条均为 $b$。式 (79) 的候选端点来自在这族速率中取 $a=A/n$、$A=1/2$ 并令 $n\\to\\infty$ 的计算。上述不等式涵盖任意正速率。",
+      "title": "Ptaszyński 单向 Markov 循环绕行电流偏度与峰度之和的尖锐下端点"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-072229-616E-PtaszynskiUnidirectionalSkewnessPlusKurtosisLowerEndpoint",
+  "review_scope": {
+    "boundary_cases": "At n = 2 a turn consists of two successor jumps and counts the designated crossing once, as (A.6) uses one waiting time from each of the two states. Equal rates and arbitrarily small positive rates are included. Sharpness uses n growing without bound.",
+    "correspondence": {
+      "conclusion": "S + K strictly exceeds −8/27 at each admissible vector. The value −8/27 is the greatest lower bound as both n and the vector vary.",
+      "correspondence": "The paper evaluates the limiting endpoint at A = 1/2 under a numerically inferred extremal topology. The strict clause formalizes nonattainment at positive finite rates. IsGLB gives sharpness over all admissible cycles and is equivalent here to the epsilon clause together with the bound.",
+      "definitions": "Eqs. (3)–(4) form scaled current cumulant ratios. Substituting the four waiting-time cumulants in (A.7)–(A.10) into (A.1)–(A.4) gives the two inverse-rate polynomials and rational expressions in Target.lean.",
+      "hypotheses": "Every finite n ≥ 2 and every strictly positive real vector of clockwise successor rates in Eq. (75). The same vector supplies both ratios.",
+      "reviewer": "site-review-a2x9slTtRc9UiQCV95WWA1ep3POHF-Hzcmvn8QxpSKw",
+      "scope": "The first line of Eq. (79) for unidirectional cycles, using the Appendix formulas for the current. The bidirectional numerical checks, fixed-size extrema, upper endpoint and other combinations are separate questions.",
+      "source_statement": "Ptaszyński, arXiv:2204.08421v4 (2022), Eq. (24), the first line of Eq. (79) in §III E 1 and Fig. 7, with the Appendix conjecture after (A.10)."
+    },
+    "dependencies": "Eq. (75), Eqs. (3)–(4), the Appendix renewal identities and the numerical conjecture after (A.10) identify the problem. The fixed TrureTuring declaration proves both clauses of the Lean target.",
+    "domains": "Fin n indexes the n directed successor edges. Positivity makes both R₁ and R₂ positive, covering all denominators in the formulas.",
+    "nonvacuity": "The two-edge rate vector (1,1) gives S + K = 1/2. With m ≥ 1, the positive (m+1)-edge vectors with one rate 1/(2m) and the rest 1 give the approaching family.",
+    "preparer": "site-publication-0a7bedd4479cf7fe972eec489279f0c5008dc0f7",
+    "reviewer": "site-review-a2x9slTtRc9UiQCV95WWA1ep3POHF-Hzcmvn8QxpSKw",
+    "source_sha256": "eef9e77616d3c9a8fd56f64d53a6e5b9515459c18b8a5287679c4f8d405e79cf",
+    "target_digest": "446cac24e80ea661fde61882dfc4ce20d6acd35883e5afe80fd4864cf592cccb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Krzysztof Ptaszyński"
+    ],
+    "locator": "arXiv:2204.08421v4, Eqs. (3)–(4), p. 1, and §III A item 4, Eq. (24), p. 3. §III E, Eq. (75), p. 7, and §III E 1, Eq. (79) first line, p. 8, with Fig. 7, p. 9. Appendix, pp. 15–16, Eqs. (A.1)–(A.14) and the numerical conjecture after (A.10).",
+    "path": "README.md",
+    "prior_credit": "Krzysztof Ptaszyński proposed the extremal rate pattern numerically and computed the limiting endpoint in Eq. (79) within that family. The TrureTuring proof by loning (PR #25702, freeze commit d927b09933e1f2467e7467c9d2a52519e5cd3025) proves strictness for every finite positive rate vector with at least two entries and a greatest lower bound over all sizes. Its approaching family has exceptional relative rate 1/(2(n−1)), so n times that rate tends to 1/2.",
+    "revision": "0a7bedd4479cf7fe972eec489279f0c5008dc0f7",
+    "sha256": "eef9e77616d3c9a8fd56f64d53a6e5b9515459c18b8a5287679c4f8d405e79cf"
+  },
+  "source_digest": "eef9e77616d3c9a8fd56f64d53a6e5b9515459c18b8a5287679c4f8d405e79cf",
+  "sources": {
+    "README.md": {
+      "sha256": "eef9e77616d3c9a8fd56f64d53a6e5b9515459c18b8a5287679c4f8d405e79cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def inverseRatePowerSum {n : ℕ} (j : ℕ) (k : Fin n → ℝ) : ℝ :=\n  ∑ i, ((k i)⁻¹) ^ j\n\nnoncomputable def windingCurrentSkewness {n : ℕ} (k : Fin n → ℝ) : ℝ :=\n  let R := fun j => inverseRatePowerSum j k\n  3 * (R 2) ^ 2 / (R 1) ^ 4 - 2 * R 3 / (R 1) ^ 3\n\nnoncomputable def windingCurrentKurtosis {n : ℕ} (k : Fin n → ℝ) : ℝ :=\n  let R := fun j => inverseRatePowerSum j k\n  15 * (R 2) ^ 2 / (R 1) ^ 4 - 20 * R 3 / (R 1) ^ 3\n    + 6 * R 4 / ((R 1) ^ 2 * R 2)\n\nnoncomputable def skewnessPlusKurtosisLowerEndpoint : ℝ := -8 / 27\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 2 ≤ n → ∀ k : Fin n → ℝ, (∀ i, 0 < k i) →\n    skewnessPlusKurtosisLowerEndpoint < windingCurrentSkewness k + windingCurrentKurtosis k) ∧\n  IsGLB {s : ℝ | ∃ n : ℕ, 2 ≤ n ∧ ∃ k : Fin n → ℝ,\n    (∀ i, 0 < k i) ∧ s = windingCurrentSkewness k + windingCurrentKurtosis k}\n    skewnessPlusKurtosisLowerEndpoint\n",
+    "state": "preparing",
+    "target_digest": "446cac24e80ea661fde61882dfc4ce20d6acd35883e5afe80fd4864cf592cccb"
+  },
+  "target_id": "proposition"
+}

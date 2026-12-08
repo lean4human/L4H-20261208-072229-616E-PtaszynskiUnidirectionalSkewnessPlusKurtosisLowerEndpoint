@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2 each complete turn uses both stages and records the marked crossing once.",
+      "clause": "cycle-domain",
+      "conclusion": "The same domain governs both the universal inequality and the values in IsGLB.",
+      "definitions": "Fin n identifies the successor edges in Eq. (75), including the wrap-around edge.",
+      "dependencies": "Eq. (75) gives the orientation and (A.6) gives the product over successive waiting times.",
+      "hypotheses": "The model has only successor jumps, each at a positive rate.",
+      "nonvacuity": "n = 2 and both rates 1 give an admissible cycle.",
+      "quantifiers": "All finite n ≥ 2 and all real vectors of n rates, with positivity imposed at each index.",
+      "scope_and_credit": "Krzysztof Ptaszyński’s unidirectional model in §III E and the Appendix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated rates contribute with multiplicity. The indexing shift preserves the sum.",
+      "clause": "inverse-rate-sums",
+      "conclusion": "The four waiting-time cumulants are R₁, R₂, 2R₃ and 6R₄.",
+      "definitions": "Rⱼ is the jth sum of powers of reciprocal rates, indexed from 0 in the portal.",
+      "dependencies": "Appendix (A.6)–(A.10) gives the Laplace transform and cumulants.",
+      "hypotheses": "All reciprocals are positive on the stated domain.",
+      "nonvacuity": "R₁ and R₂ are strictly positive, and equal unit rates give Rⱼ = n.",
+      "quantifiers": "The power sum is defined for every j and all n entries of the common rate vector.",
+      "scope_and_credit": "The inverse-rate expressions evaluate the renewal data in Ptaszyński’s model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal positive rates give S = 1/n², including S = 1/4 at n = 2.",
+      "clause": "skewness",
+      "conclusion": "Divide (A.3) by (A.1) and substitute κ₃ = 2R₃ to obtain the Lean expression.",
+      "definitions": "S is the third-to-first scaled current cumulant ratio.",
+      "dependencies": "Eq. (3) and Appendix (A.1), (A.3), (A.7)–(A.9).",
+      "hypotheses": "R₁ > 0 keeps the division defined.",
+      "nonvacuity": "The first scaled cumulant 1/R₁ is positive.",
+      "quantifiers": "The formula applies to every admissible vector.",
+      "scope_and_credit": "Ptaszyński’s winding-current skewness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal positive rates give K = 1/n², including K = 1/4 at n = 2.",
+      "clause": "kurtosis",
+      "conclusion": "Dividing (A.4) by (A.2) and substituting κ₃ = 2R₃ and κ₄ = 6R₄ gives all three Lean terms.",
+      "definitions": "K is the fourth-to-second scaled current cumulant ratio.",
+      "dependencies": "Eq. (4) and Appendix (A.2), (A.4), (A.7)–(A.10).",
+      "hypotheses": "At least two strictly positive rates make R₁ and R₂ strictly positive, so the fourth-to-second ratio has a nonzero denominator.",
+      "nonvacuity": "The second scaled cumulant R₂/R₁³ is positive.",
+      "quantifiers": "The formula uses the same vector as S for each admissible n and k.",
+      "scope_and_credit": "Ptaszyński’s winding-current kurtosis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound covers n = 2 and repeated rates. Its sharpness is a limit across sizes.",
+      "clause": "strict-lower-bound",
+      "conclusion": "The strict comparison puts every admissible sum above the endpoint, giving finite nonattainment.",
+      "definitions": "The endpoint is the real constant −8/27. Both terms use k.",
+      "dependencies": "Eq. (24), the first line of Eq. (79) and the Appendix numerical conjecture. The pinned proof uses joint moments of normalized inverse rates.",
+      "hypotheses": "Successor rates are pointwise positive. The single-exception pattern is used by the paper to evaluate an approaching family.",
+      "nonvacuity": "The unit two-edge cycle gives a value of 1/2.",
+      "quantifiers": "The first conjunct is universal in every admissible finite n and k.",
+      "scope_and_credit": "Ptaszyński derives the candidate endpoint within the exceptional-rate family. TrureTuring PR #25702 proves the universal strict bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m ≥ 1 the proof uses n = m+1, one rate (2m)⁻¹ and m unit rates. The product n times the exceptional relative rate tends to 1/2.",
+      "clause": "greatest-lower-bound",
+      "conclusion": "With the first conjunct, IsGLB is equivalent to the frozen epsilon formulation. If no value lay below endpoint plus epsilon, endpoint plus epsilon would be a larger lower bound.",
+      "definitions": "The set is exactly the range of S + K over admissible finite cycles.",
+      "dependencies": "Eq. (79) gives the candidate in the limit. The pinned source checks positivity, convergence and the greatest-lower-bound consequence.",
+      "hypotheses": "The same n ≥ 2 and positive real successor rates occur in the set comprehension.",
+      "nonvacuity": "Each member of the positive family lies in the set and the sums tend to −8/27.",
+      "quantifiers": "Membership quantifies existentially over size and positive vector. IsGLB compares the endpoint with all lower bounds of that set.",
+      "scope_and_credit": "The source lower endpoint concerns all sizes. A fixed-size minimizing rate pattern and the sum upper endpoint are separate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6525e3374cc4b73a8a4e38477875b6b2a17c0bf5ef0ee2459c52e39d7810fb9e",
+  "repository": "lean4human/L4H-20261208-072229-616E-PtaszynskiUnidirectionalSkewnessPlusKurtosisLowerEndpoint",
+  "reviewer_operation": "site-review-a2x9slTtRc9UiQCV95WWA1ep3POHF-Hzcmvn8QxpSKw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v4 summary Eq. (24) and detailed Eq. (79) agree on the lower endpoint of the sum. The Appendix establishes the rational formulas and labels the general extremal-topology assertion numerical. The frozen statement captures the full lower-endpoint subproblem with strictness at every positive finite vector and sharpness over all sizes. The Chinese statement and assumptions reproduce the same formulas and quantifiers. The algebraic target uses the published renewal identities as the bridge to the physical observable.",
+  "source_digest": "eef9e77616d3c9a8fd56f64d53a6e5b9515459c18b8a5287679c4f8d405e79cf",
+  "target_id": "proposition"
+}
