@@ -24,6 +24,30 @@
           "value": "这个和式同时约束同一速率向量的两个电流累积量之比。若绕行电流的偏度与峰度之和不高于该端点，即可排除模型中的所有有限正速率单向循环。尖锐性给出了状态数未知时的最优阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 2 a turn consists of two successor jumps and counts the designated crossing once, as (A.6) uses one waiting time from each of the two states. Equal rates and arbitrarily small positive rates are included. Sharpness uses n growing without bound.",
+        "correspondence": {
+          "conclusion": "S + K strictly exceeds −8/27 at each admissible vector. The value −8/27 is the greatest lower bound as both n and the vector vary.",
+          "correspondence": "The paper evaluates the limiting endpoint at A = 1/2 under a numerically inferred extremal topology. The strict clause formalizes nonattainment at positive finite rates. IsGLB gives sharpness over all admissible cycles and is equivalent here to the epsilon clause together with the bound.",
+          "definitions": "Eqs. (3)–(4) form scaled current cumulant ratios. Substituting the four waiting-time cumulants in (A.7)–(A.10) into (A.1)–(A.4) gives the two inverse-rate polynomials and rational expressions in Target.lean.",
+          "hypotheses": "Every finite n ≥ 2 and every strictly positive real vector of clockwise successor rates in Eq. (75). The same vector supplies both ratios.",
+          "reviewer": "site-review-a2x9slTtRc9UiQCV95WWA1ep3POHF-Hzcmvn8QxpSKw",
+          "scope": "The first line of Eq. (79) for unidirectional cycles, using the Appendix formulas for the current. The bidirectional numerical checks, fixed-size extrema, upper endpoint and other combinations are separate questions.",
+          "source_statement": "Ptaszyński, arXiv:2204.08421v4 (2022), Eq. (24), the first line of Eq. (79) in §III E 1 and Fig. 7, with the Appendix conjecture after (A.10)."
+        },
+        "dependencies": "Eq. (75), Eqs. (3)–(4), the Appendix renewal identities and the numerical conjecture after (A.10) identify the problem. The fixed TrureTuring declaration proves both clauses of the Lean target.",
+        "domains": "Fin n indexes the n directed successor edges. Positivity makes both R₁ and R₂ positive, covering all denominators in the formulas.",
+        "evidence": {
+          "audit_sha256": "509ec6b49543dce962d3d369b6a15af1799442340803805470ea1c34578c1d93",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6525e3374cc4b73a8a4e38477875b6b2a17c0bf5ef0ee2459c52e39d7810fb9e"
+        },
+        "nonvacuity": "The two-edge rate vector (1,1) gives S + K = 1/2. With m ≥ 1, the positive (m+1)-edge vectors with one rate 1/(2m) and the rest 1 give the approaching family.",
+        "preparer": "site-publication-0a7bedd4479cf7fe972eec489279f0c5008dc0f7",
+        "reviewer": "site-review-a2x9slTtRc9UiQCV95WWA1ep3POHF-Hzcmvn8QxpSKw",
+        "source_sha256": "eef9e77616d3c9a8fd56f64d53a6e5b9515459c18b8a5287679c4f8d405e79cf",
+        "target_digest": "446cac24e80ea661fde61882dfc4ce20d6acd35883e5afe80fd4864cf592cccb"
+      },
       "source": {
         "authors": [
           "Krzysztof Ptaszyński"
@@ -34,7 +58,7 @@
         "revision": "0a7bedd4479cf7fe972eec489279f0c5008dc0f7",
         "sha256": "eef9e77616d3c9a8fd56f64d53a6e5b9515459c18b8a5287679c4f8d405e79cf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "446cac24e80ea661fde61882dfc4ce20d6acd35883e5afe80fd4864cf592cccb"
     }
   }
